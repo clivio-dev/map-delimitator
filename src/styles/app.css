@@ -1,0 +1,366 @@
+:root {
+  --ink: #112027;
+  --ink-soft: #3a4f5f;
+  --surface: #f6f3eb;
+  --paper: #fffdf7;
+  --panel: #e8e4d8;
+  --line: #d6cfbe;
+  --accent: #c95f3c;
+  --accent-2: #2d6f8e;
+  --danger: #a1312f;
+  --shadow: 0 12px 28px rgba(17, 32, 39, 0.08);
+
+  font-family: 'Space Grotesk', 'Avenir Next', 'Segoe UI', sans-serif;
+  color: var(--ink);
+  background: radial-gradient(circle at 0% 0%, #fffaf0 0%, var(--surface) 50%, #ece7d8 100%);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr) 320px;
+  min-height: 100vh;
+}
+
+.zone-sidebar {
+  border-right: 1px solid var(--line);
+  background: linear-gradient(190deg, var(--paper) 0%, #f5f0e1 100%);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.zone-settings-panel {
+  border-left: 1px solid var(--line);
+  background: linear-gradient(170deg, #faf5e8 0%, var(--paper) 100%);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sidebar-header h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  letter-spacing: 0.04em;
+}
+
+.sidebar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.csv-input,
+.sidebar-actions button,
+.sidebar-header button,
+.image-upload,
+.zone-editor button {
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  border-radius: 10px;
+  padding: 10px 12px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.csv-input,
+.image-upload {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.csv-input input,
+.image-upload input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.export-btn {
+  border-color: var(--accent-2);
+}
+
+.info-btn {
+  border-color: var(--accent);
+}
+
+.zone-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 280px;
+  overflow: auto;
+  padding-right: 4px;
+}
+
+.csv-info-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 32, 39, 0.32);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  z-index: 20;
+}
+
+.csv-info-modal {
+  width: min(520px, 100%);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.csv-info-modal h3,
+.csv-info-modal p {
+  margin: 0;
+}
+
+.csv-info-modal ul {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--ink-soft);
+}
+
+.csv-example {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fffbf2;
+  padding: 10px;
+  overflow: auto;
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 0.84rem;
+  line-height: 1.4;
+}
+
+.zone-item {
+  width: 100%;
+  text-align: left;
+  border: 1px solid transparent;
+  background: #fff9ef;
+  border-radius: 10px;
+  display: grid;
+  grid-template-columns: 14px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 10px;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.zone-item.active {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  color: var(--ink);
+}
+
+.zone-color {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.zone-name {
+  font-weight: 700;
+}
+
+.zone-meta {
+  font-size: 0.83rem;
+}
+
+.zone-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fffaf2;
+  padding: 14px;
+}
+
+.zone-editor h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.zone-editor label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.zone-editor input {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 10px;
+  background: #fff;
+}
+
+.zone-editor .danger {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.label-position-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.label-position-controls button {
+  flex: 1;
+}
+
+.label-pos-value {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.86rem;
+}
+
+.polygon-point-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.polygon-point-actions button {
+  flex: 1;
+}
+
+.point-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px;
+  background: #fff;
+  max-height: 210px;
+  overflow: auto;
+}
+
+.point-list p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+  font-weight: 700;
+}
+
+.point-list-empty {
+  color: var(--ink-soft);
+  font-size: 0.84rem;
+}
+
+.point-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  align-items: center;
+  font-size: 0.84rem;
+}
+
+.point-row button {
+  padding: 6px 8px;
+  border-radius: 8px;
+}
+
+.zone-empty {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.editor-main {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.status {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+
+.canvas-wrapper {
+  flex: 1;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: linear-gradient(135deg, #fefcf5, #f3ecdb);
+  box-shadow: var(--shadow);
+  overflow: auto;
+  padding: 10px;
+}
+
+.editor-stage {
+  border-radius: 10px;
+  border: 1px solid rgba(45, 111, 142, 0.25);
+}
+
+.canvas-empty-state {
+  min-height: 420px;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  color: var(--ink-soft);
+}
+
+.canvas-empty-state h3 {
+  margin: 0;
+  color: var(--ink);
+}
+
+@media (max-width: 900px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .zone-sidebar {
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .zone-settings-panel {
+    border-left: none;
+    border-top: 1px solid var(--line);
+  }
+}
